@@ -1,0 +1,1208 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro pequeño universo ♡</title>
+
+<style>
+:root {
+  --night: #08091d;
+  --purple: #a78bfa;
+  --pink: #ff8bd1;
+  --white: #fff5ff;
+  --muted: #c4b9dd;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--white);
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% 100%, #34205e 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 15%, #171943 0%, transparent 50%),
+    var(--night);
+}
+
+button {
+  font: inherit;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.sky-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  opacity: .65;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; }
+  to { opacity: .9; }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1050px);
+  margin: auto;
+  padding: 55px 20px 80px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--pink);
+  letter-spacing: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(34px, 7vw, 65px);
+  font-weight: normal;
+  margin: 20px 0 12px;
+  text-shadow: 0 0 25px #b17aff80;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 580px;
+  margin: auto;
+}
+
+.intro {
+  margin: 35px auto;
+  max-width: 570px;
+  color: #e9dcff;
+  line-height: 1.8;
+}
+
+.universe {
+  position: relative;
+  margin: 35px auto;
+  width: 100%;
+  max-width: 760px;
+  height: 470px;
+  border: 1px solid #b89cff24;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, #6b3f9620, transparent 60%),
+    linear-gradient(145deg, #17132f99, #090b2199);
+  box-shadow: 0 0 50px #8c58ff12;
+}
+
+.universe svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.constellation-line {
+  fill: none;
+  stroke: #c8a7ff;
+  stroke-width: 1.2;
+  opacity: .38;
+  stroke-dasharray: 4 5;
+}
+
+.constellation {
+  cursor: pointer;
+}
+
+.constellation circle {
+  fill: #e6d7ff;
+  stroke: #b98cff;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 5px #bd8cff);
+  transition: .25s;
+}
+
+.constellation:hover circle,
+.constellation:focus circle {
+  fill: white;
+  filter: drop-shadow(0 0 11px #ff9cde);
+}
+
+.constellation text {
+  fill: #e9d9ff;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.special-star {
+  position: absolute;
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: #ffd9fa;
+  font-size: 22px;
+  cursor: pointer;
+  text-shadow: 0 0 7px #ff8bd1, 0 0 18px #e57bff;
+  animation: glow 2.5s ease-in-out infinite alternate;
+  transition: transform .2s;
+}
+
+.special-star:hover {
+  transform: scale(1.4);
+}
+
+@keyframes glow {
+  from { opacity: .65; }
+  to { opacity: 1; text-shadow: 0 0 15px #ff8bd1, 0 0 28px #d87bff; }
+}
+
+.section-title {
+  font-size: 27px;
+  font-weight: normal;
+  margin: 55px 0 10px;
+}
+
+.section-description {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 570px;
+  margin: 0 auto 25px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.card {
+  background: #ffffff09;
+  border: 1px solid #c7a5ff2a;
+  border-radius: 17px;
+  padding: 23px 18px;
+  text-align: left;
+  transition: .25s;
+}
+
+.card:hover {
+  background: #ffffff12;
+  border-color: #d59aff70;
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  color: #e8c9ff;
+  font-weight: normal;
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+
+.card p {
+  color: #d8cde9;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.card button {
+  margin-top: 17px;
+  border: 1px solid #d5aaff70;
+  border-radius: 30px;
+  color: #f6dfff;
+  background: #9d69c526;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.poem {
+  text-align: center;
+  padding: 27px 20px;
+}
+
+.poem h3 {
+  color: var(--pink);
+  font-size: 21px;
+}
+
+.poem p {
+  white-space: pre-line;
+  font-size: 15px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #03040dcc;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-content {
+  position: relative;
+  width: min(100%, 480px);
+  padding: 35px 25px;
+  border: 1px solid #c69aff55;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #21183d, #101127);
+  box-shadow: 0 0 55px #9e65ff35;
+  animation: appear .3s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content h2 {
+  color: var(--pink);
+  font-weight: normal;
+}
+
+.modal-content p {
+  color: #eee3ff;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+.close {
+  position: absolute;
+  right: 17px;
+  top: 12px;
+  border: 0;
+  color: white;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.final-section {
+  margin-top: 65px;
+  padding: 35px 20px;
+  border: 1px solid #d39bff38;
+  border-radius: 22px;
+  background: #ffffff08;
+}
+
+.final-section p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.final-button {
+  border: 1px solid #e8a6ed;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #7445a9, #a34891);
+  color: white;
+  padding: 13px 24px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 55px;
+  color: #aa9cbe;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  main { padding: 40px 14px 55px; }
+  .universe { height: 390px; }
+  .constellation text { font-size: 10px; }
+  .section-title { font-size: 24px; }
+}
+
+/* NEBULOSA CON MOVIMIENTO SUAVE */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 25% 35%, #853bc52b, transparent 35%),
+    radial-gradient(ellipse at 75% 65%, #e44a9b20, transparent 35%),
+    radial-gradient(ellipse at 50% 10%, #5345bb20, transparent 40%);
+  filter: blur(35px);
+  animation: nebulaMove 22s ease-in-out infinite alternate;
+}
+
+@keyframes nebulaMove {
+  0% {
+    transform: translate(-2%, -1%) scale(1);
+  }
+  50% {
+    transform: translate(2%, 2%) scale(1.06);
+  }
+  100% {
+    transform: translate(-1%, 3%) scale(1.02);
+  }
+}
+
+/* ESTRELLA FUGAZ */
+#stars::after {
+  content: "";
+  position: absolute;
+  top: 12%;
+  left: -20%;
+  width: 120px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, #e6aaff, transparent);
+  box-shadow: 0 0 10px #d8aaff;
+  transform: rotate(-25deg);
+  opacity: 0;
+  animation: shootingStar 12s linear infinite;
+}
+
+@keyframes shootingStar {
+  0%, 72% {
+    left: -20%;
+    top: 12%;
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+  79% {
+    left: 120%;
+    top: 55%;
+    opacity: 0;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+/* PEQUEÑOS DESTELLOS EN EL CIELO */
+.sky-star {
+  box-shadow: 0 0 4px #ffffff80;
+}
+
+/* BRILLO DEL UNIVERSO */
+.universe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, #a56bff12, transparent 50%);
+  animation: universeGlow 7s ease-in-out infinite alternate;
+}
+
+@keyframes universeGlow {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+/* CONSTELACIÓN DESCUBIERTA */
+.constellation.is-active .constellation-line {
+  opacity: 1;
+  stroke: #f0c7ff;
+  stroke-width: 2;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  filter: drop-shadow(0 0 5px #ce91ff);
+  animation: drawConstellation 1.1s ease forwards;
+}
+
+.constellation.is-active circle {
+  fill: white;
+  filter:
+    drop-shadow(0 0 5px #fff)
+    drop-shadow(0 0 12px #d18cff);
+  animation: starReveal .65s ease both;
+}
+
+.constellation.is-active circle:nth-of-type(2) {
+  animation-delay: .15s;
+}
+
+.constellation.is-active circle:nth-of-type(3) {
+  animation-delay: .3s;
+}
+
+.constellation.is-active circle:nth-of-type(4) {
+  animation-delay: .45s;
+}
+
+.constellation.is-active text {
+  fill: #ffffff;
+  filter: drop-shadow(0 0 6px #d99cff);
+}
+
+@keyframes drawConstellation {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes starReveal {
+  0% {
+    opacity: .3;
+    transform: scale(.5);
+  }
+  60% {
+    transform: scale(1.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* VENTANA DE DESCUBRIMIENTO */
+.modal-content {
+  overflow: hidden;
+}
+
+.modal-content::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: -100px;
+  right: -70px;
+  border-radius: 50%;
+  background: #d68aff35;
+  filter: blur(35px);
+  pointer-events: none;
+}
+
+.modal.show .modal-content {
+  animation: magicalReveal .65s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes magicalReveal {
+  0% {
+    opacity: 0;
+    transform: scale(.8) translateY(20px);
+    filter: blur(8px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.03) translateY(-3px);
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* RESPETAR PREFERENCIAS DE MOVIMIENTO */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  #stars::after,
+  .sky-star,
+  .universe::before {
+    animation: none !important;
+  }
+}
+
+/* MOVIMIENTO GENERAL MÁS FLUIDO */
+* {
+  scroll-behavior: smooth;
+}
+
+.card {
+  transition:
+    transform .45s cubic-bezier(.2,.8,.2,1),
+    border-color .45s ease,
+    background .45s ease,
+    box-shadow .45s ease;
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+.card:nth-child(2n) {
+  animation-delay: -2s;
+}
+
+.card:nth-child(3n) {
+  animation-delay: -4s;
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    box-shadow: 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 5px 18px #a66aff0c;
+  }
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #d59aff80;
+  background: #ffffff13;
+  box-shadow: 0 8px 25px #a66aff20;
+}
+
+/* ESTRELLAS ESPECIALES MÁS BRILLANTES */
+.special-star {
+  color: #ffe3ff;
+  font-size: 23px;
+  text-shadow:
+    0 0 5px #fff,
+    0 0 12px #ff8bd1,
+    0 0 24px #c56cff,
+    0 0 38px #a56bff;
+  animation: specialGlow 3s ease-in-out infinite alternate;
+}
+
+.special-star:nth-child(3n) {
+  animation-delay: -1s;
+}
+
+.special-star:nth-child(2n) {
+  animation-delay: -2s;
+}
+
+@keyframes specialGlow {
+  0% {
+    opacity: .75;
+    transform: scale(.92);
+    filter: brightness(.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: brightness(1.3);
+  }
+}
+
+/* APARICIÓN MÁS SUAVE DE LOS MENSAJES */
+.modal.show .modal-content {
+  animation: magicalReveal .8s cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes magicalReveal {
+  0% {
+    opacity: 0;
+    transform: scale(.92) translateY(14px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* TRANSICIÓN DE LAS CONSTELACIONES */
+.constellation circle {
+  transition:
+    fill .5s ease,
+    filter .5s ease,
+    r .5s ease;
+}
+
+.constellation-line {
+  transition:
+    opacity .6s ease,
+    stroke .6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .special-star {
+    animation: none !important;
+  }
+}
+
+/* ==================================
+   ADAPTACIÓN RESPONSIVE
+   ================================== */
+
+/* Evitar desbordamientos */
+html, body {
+  width: 100%;
+  max-width: 100%;
+}
+
+main {
+  width: min(100%, 1050px);
+  padding-left: clamp(12px, 3vw, 24px);
+  padding-right: clamp(12px, 3vw, 24px);
+}
+
+/* Universo adaptable */
+.universe {
+  width: 100%;
+  max-width: 760px;
+  height: clamp(300px, 61.8vw, 470px);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Textos adaptables */
+h1 {
+  font-size: clamp(30px, 7vw, 65px);
+}
+
+.section-title {
+  font-size: clamp(22px, 4vw, 27px);
+}
+
+.subtitle,
+.intro,
+.section-description {
+  width: 100%;
+  max-width: 580px;
+}
+
+/* Tarjetas */
+.card-grid {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 220px), 1fr)
+  );
+}
+
+/* Ventanas de mensajes */
+.modal {
+  padding: clamp(10px, 3vw, 20px);
+}
+
+.modal-content {
+  width: min(100%, 480px);
+  max-height: 85dvh;
+  overflow-y: auto;
+  padding: clamp(25px, 5vw, 35px);
+}
+
+/* Tablets y celulares */
+@media (max-width: 700px) {
+  main {
+    padding-top: 35px;
+    padding-bottom: 50px;
+  }
+
+  .universe {
+    height: clamp(300px, 65vw, 390px);
+  }
+
+  .constellation text {
+    font-size: 19px;
+  }
+
+  .constellation circle {
+    r: 7px;
+  }
+
+  .special-star {
+    min-width: 32px;
+    min-height: 32px;
+    display: grid;
+    place-items: center;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .final-button {
+    max-width: 100%;
+    min-height: 46px;
+  }
+}
+
+/* Celulares pequeños */
+@media (max-width: 380px) {
+  .eyebrow {
+    letter-spacing: 3px;
+    font-size: 10px;
+  }
+
+  .universe {
+    height: 300px;
+  }
+
+  .constellation text {
+    font-size: 22px;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Evitar animaciones innecesarias si el dispositivo lo solicita */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main>
+  <div class="eyebrow">Un lugar que existe para nosotros</div>
+
+  <h1>Nuestro pequeño universo ♡</h1>
+
+  <p class="subtitle">
+    Entre tantas estrellas, galaxias y posibilidades,
+    hay algo que tengo muy claro:
+    mi lugar favorito siempre va a ser donde estés vos.
+  </p>
+
+  <p class="intro">
+    Quiero invitarte a recorrer este pequeño universo.
+    Algunas estrellas guardan promesas, otras esconden
+    palabras que quiero regalarte.
+    No tengas apuro. Cada una tiene algo para contarte.
+  </p>
+
+  <h2 class="section-title">Nuestro cielo</h2>
+
+  <p class="section-description">
+    Tocá las constelaciones para descubrir las promesas
+    que quiero seguir cumpliendo.
+    Y no te olvides de buscar las estrellas que brillan un poquito más.
+  </p>
+
+  <div class="universe" id="universe">
+
+    <svg viewBox="0 0 760 470" aria-label="Constelaciones interactivas">
+
+
+<svg viewBox="0 0 760 470" aria-label="Cinco constelaciones">
+
+  <!-- CASIOPEA: forma de W -->
+  <g class="constellation" tabindex="0" role="button"
+     aria-label="Casiopea"
+     data-title="Casiopea — Elegirte"
+     data-text="Prometo seguir eligiéndote. No solamente en los días fáciles, sino también cuando la vida nos ponga desafíos. Quiero que sepas que mi elección no depende de que todo sea perfecto.">
+
+    <path class="constellation-line"
+      d="M75 100 L125 145 L180 85 L235 145 L290 95"/>
+    <circle cx="75" cy="100" r="5"/>
+    <circle cx="125" cy="145" r="5"/>
+    <circle cx="180" cy="85" r="5"/>
+    <circle cx="235" cy="145" r="5"/>
+    <circle cx="290" cy="95" r="5"/>
+    <text x="180" y="175">CASIOPEA</text>
+  </g>
+
+  <!-- ORIÓN: reloj de arena y cinturón -->
+  <g class="constellation" tabindex="0" role="button"
+     aria-label="Orión"
+     data-title="Orión — Acompañarte"
+     data-text="Prometo acompañarte sin exigirte que siempre estés bien. Quiero escucharte, celebrar tus alegrías, respetar tus silencios y estar a tu lado cuando necesites compañía.">
+
+    <path class="constellation-line"
+      d="M455 65 L510 125 L570 65 L610 175 L565 245 L510 185 L455 245 L410 175 Z"/>
+    <path class="constellation-line"
+      d="M455 65 L510 185 L570 65"/>
+    <circle cx="455" cy="65" r="5"/>
+    <circle cx="510" cy="125" r="4"/>
+    <circle cx="570" cy="65" r="5"/>
+    <circle cx="610" cy="175" r="5"/>
+    <circle cx="565" cy="245" r="5"/>
+    <circle cx="510" cy="185" r="4"/>
+    <circle cx="455" cy="245" r="5"/>
+    <circle cx="410" cy="175" r="5"/>
+    <text x="510" y="275">ORIÓN</text>
+  </g>
+
+  <!-- CISNE: cruz del norte -->
+  <g class="constellation" tabindex="0" role="button"
+     aria-label="Cisne"
+     data-title="Cisne — Crecer juntos"
+     data-text="Prometo aprender con vos, reconocer mis errores y construir una relación en la que podamos ser nosotros mismos. No quiero que dejemos de crecer, ni individualmente ni juntos.">
+
+    <path class="constellation-line"
+      d="M105 275 L170 330 L235 385 L300 330 L365 275"/>
+    <path class="constellation-line"
+      d="M235 385 L235 260"/>
+    <circle cx="105" cy="275" r="5"/>
+    <circle cx="170" cy="330" r="5"/>
+    <circle cx="235" cy="385" r="5"/>
+    <circle cx="300" cy="330" r="5"/>
+    <circle cx="365" cy="275" r="5"/>
+    <circle cx="235" cy="260" r="5"/>
+    <text x="235" y="425">CISNE</text>
+  </g>
+
+  <!-- LIRA: paralelogramo y estrella Vega -->
+  <g class="constellation" tabindex="0" role="button"
+     aria-label="Lira"
+     data-title="Lira — Nuestros sueños"
+     data-text="Prometo seguir soñando con todo lo que todavía nos queda por vivir. Quiero conocer tus sueños, acompañar tus metas y encontrar nuevas aventuras para compartir.">
+
+    <path class="constellation-line"
+      d="M455 330 L520 290 L600 310 L565 375 L455 330"/>
+    <path class="constellation-line"
+      d="M520 290 L540 225"/>
+    <circle cx="455" cy="330" r="5"/>
+    <circle cx="520" cy="290" r="5"/>
+    <circle cx="600" cy="310" r="5"/>
+    <circle cx="565" cy="375" r="5"/>
+    <circle cx="540" cy="225" r="7"/>
+    <text x="530" y="405">LIRA</text>
+    <text x="540" y="210">VEGA</text>
+  </g>
+
+  <!-- OSA MENOR: pequeño carro -->
+  <g class="constellation" tabindex="0" role="button"
+     aria-label="Osa Menor"
+     data-title="Osa Menor — La eternidad"
+     data-text="Prometo tener toda mi vida... no, no toda mi vida, sino toda mi eternidad con vos, porque sos esa persona que siempre voy a elegir.">
+
+    <path class="constellation-line"
+      d="M300 65 L340 100 L390 85 L420 135 L370 175 L320 155 L300 65"/>
+    <circle cx="300" cy="65" r="7"/>
+    <circle cx="340" cy="100" r="5"/>
+    <circle cx="390" cy="85" r="5"/>
+    <circle cx="420" cy="135" r="5"/>
+    <circle cx="370" cy="175" r="5"/>
+    <circle cx="320" cy="155" r="5"/>
+    <text x="360" y="205">OSA MENOR</text>
+    <text x="300" y="48">POLARIS</text>
+  </g>
+
+</svg>
+
+  </div>
+
+  <h2 class="section-title">Pequeños secretos del universo</h2>
+
+  <p class="section-description">
+    Hay cosas que no necesitan una constelación entera.
+    A veces, una sola estrella alcanza para decir algo bonito.
+  </p>
+
+  <div class="card-grid" id="compliments"></div>
+
+  <h2 class="section-title">Cinco pedacitos de mi corazón</h2>
+
+  <p class="section-description">
+    Hay sentimientos que no siempre entran en una conversación.
+    Por eso quise convertir algunos en palabras.
+  </p>
+
+  <div class="card-grid" id="poems"></div>
+
+  <section class="final-section">
+    <h2 class="section-title">Y si llegaste hasta acá...</h2>
+    <p>
+      Todavía hay una última estrella esperándote.
+      Una que guarda algo que quiero decirte.
+    </p>
+    <button class="final-button" id="finalButton">
+      Descubrir mi última estrella ✨
+    </button>
+  </section>
+
+  <footer>
+    HECHO CON AMOR, PARA VOS ♡
+  </footer>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"
+     aria-labelledby="modalTitle">
+  <div class="modal-content">
+    <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<script>
+// ESTRELLAS DEL FONDO
+const sky = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+  const star = document.createElement("span");
+  star.className = "sky-star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  sky.appendChild(star);
+}
+
+// CONTENIDO
+const compliments = [
+  "Si vieras lo bonita que sos desde mis ojos, entenderías por qué me cuesta dejar de mirarte.",
+  "No necesitás iluminar ningún lugar, pero qué suerte la mía que hasta mis días más grises se iluminan cuando aparecés.",
+  "Tenés esa forma tan tuya de hacer que hasta un día cualquiera termine siendo mi favorito.",
+  "Si pudiera regalarte algo, sería la posibilidad de verte aunque sea por un segundo con los ojos con los que te veo yo.",
+  "¿Tenés idea de lo difícil que es concentrarme cuando mi pensamiento favorito sos vos?",
+  "No sos Google, pero cada vez que busco algo bonito en mi día, termino encontrándote a vos.",
+  "Dicen que el universo es infinito, pero qué casualidad que mi lugar favorito esté en una sola persona.",
+  "Sos mi distracción favorita, mi pensamiento recurrente y mi problema más bonito.",
+  "Qué peligro tener una princesa tan linda: uno empieza queriendo robarle una sonrisa y termina queriendo quedarse para siempre.",
+  "Mi corazón no necesita hacer encuestas: hace rato que tiene claro quién es su persona favorita."
+];
+
+const poems = [
+{
+  title: "Desde mis ojos",
+  text: `Si pudieras verte un instante
+como te veo yo,
+quizás entenderías
+por qué hasta tus pequeños gestos
+consiguen quedarse en mi memoria.
+
+No es solamente tu sonrisa,
+ni tu mirada,
+ni la forma en la que hablás.
+
+Es todo lo que sos,
+incluso aquello que todavía
+no terminaste de descubrir de vos misma.`
+},
+{
+  title: "Nuestro refugio",
+  text: `A veces no necesitamos
+hacer algo extraordinario.
+
+Me alcanza una película,
+una charla que se alarga,
+tu voz acompañando mi noche
+y ese silencio cómodo
+que también sabe abrazar.
+
+Quizás para el mundo
+sean momentos pequeños.
+
+Para mí,
+son pedacitos de felicidad
+que llevan tu nombre.`
+},
+{
+  title: "Aunque estés lejos",
+  text: `Hay kilómetros entre nosotros,
+pero hay noches en las que
+tu voz parece acortar el mundo.
+
+No puedo tomarte de la mano,
+ni abrazarte cuando quisiera,
+pero encuentro maneras
+de sentirte cerca.
+
+Y mientras llega el día
+en que la distancia sea solamente
+una historia que contar,
+voy a seguir encontrándote
+en cada llamada,
+en cada palabra,
+en cada pensamiento bonito.`
+},
+{
+  title: "Volvería a elegirte",
+  text: `Si pudiera volver al principio,
+con todo lo que sé ahora,
+con cada momento vivido
+y cada cosa que todavía falta,
+
+volvería a encontrarte.
+
+No porque crea que todo
+va a ser siempre sencillo,
+sino porque hay personas
+con las que vale la pena construir.
+
+Y entre todas las posibilidades,
+mi corazón volvería a señalarte
+a vos.`
+},
+{
+  title: "Mi eternidad",
+  text: `Prometo tener toda mi vida...
+no, no toda mi vida,
+sino toda mi eternidad con vos.
+
+Porque no quiero contar
+solamente los días que pasen,
+quiero llenar de recuerdos
+cada uno de los que nos esperan.
+
+Quiero seguir descubriéndote,
+seguir riéndome con vos,
+seguir aprendiendo a quererte
+de la manera que merecés.
+
+Porque sos esa persona
+que siempre voy a elegir.`
+}
+];
+
+// MODAL
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalText = document.getElementById("modalText");
+
+function openModal(title, text) {
+  modalTitle.textContent = title;
+  modalText.textContent = text;
+  modal.classList.add("show");
+}
+
+function closeModal() {
+  modal.classList.remove("show");
+}
+
+document.getElementById("closeModal").addEventListener("click", closeModal);
+
+modal.addEventListener("click", (event) => {
+  if (event.target === modal) closeModal();
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeModal();
+});
+
+
+// CONSTELACIONES INTERACTIVAS
+document.querySelectorAll(".constellation").forEach(item => {
+
+  function reveal() {
+
+
+
+    // Iluminar la constelación seleccionada
+    item.classList.add("is-active");
+
+    // Esperar un poquito para que se aprecie la animación
+    setTimeout(() => {
+      openModal(item.dataset.title, item.dataset.text);
+    }, 450);
+  }
+
+  item.addEventListener("click", reveal);
+
+  item.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      reveal();
+    }
+  });
+
+});
+
+
+// PIROPOS
+const complimentsContainer = document.getElementById("compliments");
+
+compliments.forEach((compliment, index) => {
+  const button = document.createElement("button");
+  button.className = "special-star";
+  button.textContent = "✦";
+  button.setAttribute("aria-label", "Descubrir una frase de amor");
+ 
+// Posiciones separadas para las diez estrellas
+const starPositions = [
+  { left: "5%", top: "8%" },
+  { left: "48%", top: "7%" },
+  { left: "93%", top: "10%" },
+  { left: "4%", top: "43%" },
+  { left: "94%", top: "43%" },
+  { left: "5%", top: "87%" },
+  { left: "48%", top: "90%" },
+  { left: "93%", top: "87%" },
+  { left: "17%", top: "68%" },
+  { left: "82%", top: "20%" }
+];
+
+button.style.left = starPositions[index].left;
+button.style.top = starPositions[index].top;
+
+
+  button.addEventListener("click", () => {
+    openModal("Una pequeña verdad ♡", compliment);
+  });
+
+  document.getElementById("universe").appendChild(button);
+
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `
+    <h3>Estrella ${index + 1} ✧</h3>
+    <p>Hay algo bonito esperando ser descubierto.</p>
+    <button type="button">Descubrir</button>
+  `;
+
+  card.querySelector("button").addEventListener("click", () => {
+    openModal("Una pequeña verdad ♡", compliment);
+  });
+
+  complimentsContainer.appendChild(card);
+});
+
+// POESÍAS
+const poemsContainer = document.getElementById("poems");
+
+poems.forEach((poem, index) => {
+  const card = document.createElement("article");
+  card.className = "card poem";
+  card.innerHTML = `
+    <h3>${poem.title}</h3>
+    <p>Una pequeña parte de lo que siento por vos.</p>
+    <button type="button">Leer poesía</button>
+  `;
+
+  card.querySelector("button").addEventListener("click", () => {
+    openModal(poem.title, poem.text);
+  });
+
+  poemsContainer.appendChild(card);
+});
+
+// ÚLTIMA ESTRELLA
+document.getElementById("finalButton").addEventListener("click", () => {
+  openModal(
+    "Mi lugar favorito ♡",
+    `Entre millones de estrellas,
+    galaxias y universos posibles,
+    yo tuve la suerte de encontrarte.
+
+    No sé qué nos espera en cada página
+    de esta historia,
+    pero sí sé algo:
+
+    quiero seguir escribiéndola con vos.
+
+    Gracias por ser vos,
+    por compartir tus días conmigo
+    y por hacer que incluso la distancia
+    tenga momentos tan bonitos.
+
+    Te elegiría una y mil veces.
+    Mi pequeña eternidad.`
+  );
+});
+</script>
+</body>
+</html>
